@@ -1,0 +1,92 @@
+<div class="detail-panel">
+  <div class="panel-header">
+    <div class="panel-title">Review Claim Request</div>
+    <div class="panel-reference">Claim: CL-2026-001 | Item: LF-2026-001</div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Claimant Information</div>
+    <div class="panel-row">
+      <div class="panel-label">Full Name</div>
+      <div class="panel-value">Juan Dela Cruz</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Student ID</div>
+      <div class="panel-value">2021-12345</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Course & Year</div>
+      <div class="panel-value">BSCS 3rd Year</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Phone Number</div>
+      <div class="panel-value">09123456789</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Email</div>
+      <div class="panel-value">juan@email.com</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Item Information</div>
+    <div class="panel-row">
+      <div class="panel-label">Item Type</div>
+      <div class="panel-value">Wallet</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Brand / Color</div>
+      <div class="panel-value">Black Leather Wallet</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Location Found</div>
+      <div class="panel-value">Library 2nd Floor</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Proof of Ownership (Claimant's Details)</div>
+    <div class="panel-row">
+      <div class="panel-label">Unique Details Provided</div>
+      <div class="panel-value">
+        "May BDO ATM card, Student ID ko (2021-12345), ₱200 pesos, at may sticker ng One Piece sa loob"
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Verification Checklist</div>
+    <div style="margin-bottom: 15px;">
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>BDO ATM card found <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Student ID (2021-12345) matches <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>₱200 pesos found <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>One Piece sticker found <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-buttons">
+    <button class="btn-large btn-secondary" onclick="loadSection('claim-requests')">Cancel</button>
+    <button class="btn-large btn-danger" onclick="showConfirmModal('Reject Claim', 'Are you sure you want to reject this claim?', () => { alert('✗ Claim rejected'); loadSection('claim-requests'); })">✗ Reject Claim</button>
+    <button class="btn-large btn-success" onclick="showConfirmModal('Approve Claim', 'Generate claim code and send notification?', () => { alert('✓ Claim approved! Code: CLAIM-2026-001-ABC123'); loadSection('claim-requests'); })">✓ Approve Claim</button>
+  </div>
+</div>

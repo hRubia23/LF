@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found Admin Panel</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">👨‍💼 Admin Panel</div>
+    <div class="sidebar-menu">
+      <div class="sidebar-item active" onclick="loadSection('dashboard')">📊 Dashboard</div>
+      <div class="sidebar-item" onclick="loadSection('pending-items')">⏳ Pending Items</div>
+      <div class="sidebar-item" onclick="loadSection('verify-item')">✓ Verify Item</div>
+      <div class="sidebar-item" onclick="loadSection('claim-requests')">📋 Claim Requests</div>
+      <div class="sidebar-item" onclick="loadSection('claim-verification')">🔍 Verify Claim</div>
+      <div class="sidebar-item" onclick="loadSection('claim-pickup')">🎫 Claim Pickup</div>
+      <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+      <div class="sidebar-item" onclick="logout()">🚪 Logout</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-title" id="pageTitle">Dashboard</div>
+      <div class="top-bar-right">
+        <div class="user-info">
+          <div class="user-name">Maria Santos</div>
+          <div class="user-role">USC Officer</div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+      <div class="stat-card">
+            <div class="stat-label">Pending Items</div>
+            <div class="stat-number">5</div>
+          </div>
+          <div class="stat-card approved">
+            <div class="stat-label">Available Items</div>
+            <div class="stat-number">12</div>
+          </div>
+          <div class="stat-card pending">
+            <div class="stat-label">Pending Claims</div>
+            <div class="stat-number">3</div>
+          </div>
+          <div class="stat-card claimed">
+            <div class="stat-label">Items Claimed</div>
+            <div class="stat-number">28</div>
+          </div>
+        </div>
+
+        <!-- PENDING ITEMS TABLE -->
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">Recent Pending Items</div>
+            <div class="table-search">
+              <input type="text" class="table-search-input" placeholder="Search reference...">
+              <button class="table-search-btn">🔍</button>
+            </div>
+          </div>
+          <div class="table-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Item Type</th>
+                  <th>Brand/Color</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>LF-2026-009</strong></td>
+                  <td>Wallet</td>
+                  <td>Brown leather</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="viewPendingItem('LF-2026-009')">View</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-010</strong></td>
+                  <td>Phone</td>
+                  <td>iPhone 13 Pro</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="viewPendingItem('LF-2026-010')">View</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-011</strong></td>
+                  <td>Glasses</td>
+                  <td>Black frames</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="viewPendingItem('LF-2026-011')">View</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RECENT CLAIMS TABLE -->
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">Recent Claim Requests</div>
+          </div>
+          <div class="table-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim #</th>
+                  <th>Item Ref</th>
+                  <th>Claimant</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CL-2026-001</strong></td>
+                  <td>LF-2026-001</td>
+                  <td>Juan Dela Cruz</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showSection('claim-verification')">Review</button></td>
+                </tr>
+                <tr>
+                  <td><strong>CL-2026-002</strong></td>
+                  <td>LF-2026-002</td>
+                  <td>Maria Garcia</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showSection('claim-verification')">Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PENDING ITEMS MANAGEMENT -->
+      <div id="pending-items" class="content-section hidden">
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">Pending Items Waiting for Verification</div>
+            <div class="table-search">
+              <input type="text" class="table-search-input" placeholder="Search reference...">
+              <button class="table-search-btn">🔍</button>
+            </div>
+          </div>
+          <div class="table-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Reference</th>
+                  <th>Item Type</th>
+                  <th>Brand/Color</th>
+                  <th>Location</th>
+                  <th>Date Found</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>LF-2026-009</strong></td>
+                  <td>Wallet</td>
+                  <td>Brown leather</td>
+                  <td>Library</td>
+                  <td>Jan 30, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showVerifyItemPanel('LF-2026-009')">Verify</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-010</strong></td>
+                  <td>Phone</td>
+                  <td>iPhone 13 Pro</td>
+                  <td>Cafeteria</td>
+                  <td>Jan 29, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showVerifyItemPanel('LF-2026-010')">Verify</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-011</strong></td>
+                  <td>Glasses</td>
+                  <td>Black frames</td>
+                  <td>Gymnasium</td>
+                  <td>Jan 28, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showVerifyItemPanel('LF-2026-011')">Verify</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-012</strong></td>
+                  <td>Keys</td>
+                  <td>Silver keys</td>
+                  <td>Parking Lot</td>
+                  <td>Jan 27, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showVerifyItemPanel('LF-2026-012')">Verify</button></td>
+                </tr>
+                <tr>
+                  <td><strong>LF-2026-013</strong></td>
+                  <td>Umbrella</td>
+                  <td>Red umbrella</td>
+                  <td>Student Center</td>
+                  <td>Jan 26, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showVerifyItemPanel('LF-2026-013')">Verify</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VERIFY ITEM PANEL -->
+      <div id="verify-item" class="content-section hidden">
+        <div class="detail-panel" id="verifyItemPanel">
+          <div class="panel-header">
+            <div class="panel-title">Verify Found Item</div>
+            <div class="panel-reference" id="verifyRef">Reference: LF-2026-009</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Item Information (From Finder)</div>
+            <div class="panel-row">
+              <div class="panel-label">Item Type</div>
+              <div class="panel-value" id="verifyType">Wallet</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Brand / Color</div>
+              <div class="panel-value" id="verifyBrand">Brown leather wallet</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Description</div>
+              <div class="panel-value" id="verifyDesc">Brown leather wallet with multiple card slots</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Location Found</div>
+              <div class="panel-value" id="verifyLoc">Library 2nd Floor</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Date Found</div>
+              <div class="panel-value" id="verifyDate">January 30, 2026</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Finder Name</div>
+              <div class="panel-value" id="verifyFinder">Anonymous</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Verification Checklist</div>
+            <div style="margin-bottom: 15px;">
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Item Type matches ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Description matches ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Condition matches ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Item is in good condition</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Additional Notes</div>
+            <div class="form-group">
+              <textarea class="form-textarea" placeholder="Add any notes about the item verification..."></textarea>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">QR/Barcode Assignment</div>
+            <div class="panel-row">
+              <div class="panel-label">QR Code</div>
+              <div class="panel-value">
+                <div style="background: #f5f5f5; padding: 20px; text-align: center; border-radius: 5px; margin-bottom: 10px;">
+                  <div style="font-size: 24px; margin-bottom: 10px;">■■■■■■■■■■</div>
+                  <div style="font-size: 12px; color: #999;">LF-2026-009-SN789456</div>
+                </div>
+                <button style="padding: 8px 15px; background: var(--primary-maroon); color: white; border: none; border-radius: 5px; cursor: pointer;">🖨️ Print QR Code</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-buttons">
+            <button class="btn-large btn-secondary" onclick="showSection('pending-items')">Cancel</button>
+            <button class="btn-large btn-success" onclick="approveItemVerification('LF-2026-009')">✓ Verify & Mark Available</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAIM REQUESTS -->
+      <div id="claim-requests" class="content-section hidden">
+        <div class="table-container">
+          <div class="table-header">
+            <div class="table-title">Claim Requests Pending Review</div>
+            <div class="table-search">
+              <input type="text" class="table-search-input" placeholder="Search claim #...">
+              <button class="table-search-btn">🔍</button>
+            </div>
+          </div>
+          <div class="table-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Claim #</th>
+                  <th>Item Ref</th>
+                  <th>Claimant</th>
+                  <th>Course</th>
+                  <th>Date Claimed</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CL-2026-001</strong></td>
+                  <td>LF-2026-001</td>
+                  <td>Juan Dela Cruz</td>
+                  <td>BSCS 3rd Year</td>
+                  <td>Jan 28, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showClaimVerificationPanel('CL-2026-001')">Review</button></td>
+                </tr>
+                <tr>
+                  <td><strong>CL-2026-002</strong></td>
+                  <td>LF-2026-002</td>
+                  <td>Maria Garcia</td>
+                  <td>BS Psychology 2nd Year</td>
+                  <td>Jan 27, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showClaimVerificationPanel('CL-2026-002')">Review</button></td>
+                </tr>
+                <tr>
+                  <td><strong>CL-2026-003</strong></td>
+                  <td>LF-2026-003</td>
+                  <td>Jose Santos</td>
+                  <td>BSIT 1st Year</td>
+                  <td>Jan 26, 2026</td>
+                  <td><span class="status-badge status-pending">Pending</span></td>
+                  <td><button class="btn-small btn-view" onclick="showClaimVerificationPanel('CL-2026-003')">Review</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAIM VERIFICATION PANEL -->
+      <div id="claim-verification" class="content-section hidden">
+        <div class="detail-panel" id="claimVerifyPanel">
+          <div class="panel-header">
+            <div class="panel-title">Review Claim Request</div>
+            <div class="panel-reference" id="claimVerifyRef">Claim: CL-2026-001 | Item: LF-2026-001</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Claimant Information</div>
+            <div class="panel-row">
+              <div class="panel-label">Full Name</div>
+              <div class="panel-value" id="claimVerifyName">Juan Dela Cruz</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Student ID</div>
+              <div class="panel-value" id="claimVerifyID">2021-12345</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Course & Year</div>
+              <div class="panel-value" id="claimVerifyCourse">BSCS 3rd Year</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Phone Number</div>
+              <div class="panel-value" id="claimVerifyPhone">09123456789</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Email</div>
+              <div class="panel-value" id="claimVerifyEmail">juan@email.com</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Item Information</div>
+            <div class="panel-row">
+              <div class="panel-label">Item Type</div>
+              <div class="panel-value">Wallet</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Brand / Color</div>
+              <div class="panel-value">Black Leather Wallet</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Location Found</div>
+              <div class="panel-value">Library 2nd Floor</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Proof of Ownership (Claimant's Details)</div>
+            <div class="panel-row">
+              <div class="panel-label">Unique Details Provided</div>
+              <div class="panel-value" id="claimVerifyProof">
+                "May BDO ATM card, Student ID ko (2021-12345), ₱200 pesos, at may sticker ng One Piece sa loob"
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Verification Checklist</div>
+            <div style="margin-bottom: 15px;">
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" id="check1" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>BDO ATM card found ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" id="check2" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Student ID (2021-12345) matches ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" id="check3" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>₱200 pesos found ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" id="check4" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>One Piece sticker found ✓</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-buttons">
+            <button class="btn-large btn-secondary" onclick="showSection('claim-requests')">Cancel</button>
+            <button class="btn-large btn-danger" onclick="rejectClaim('CL-2026-001')">✗ Reject Claim</button>
+            <button class="btn-large btn-success" onclick="approveClaim('CL-2026-001')">✓ Approve Claim</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CLAIM PICKUP -->
+      <div id="claim-pickup" class="content-section hidden">
+        <div class="detail-panel" id="claimPickupPanel">
+          <div class="panel-header">
+            <div class="panel-title">Item Pickup Verification</div>
+            <div class="panel-reference" id="pickupRef">Claim: CL-2026-001</div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Claim Code Scan</div>
+            <div class="form-group">
+              <label class="form-label">Enter or Scan Claim Code</label>
+              <input type="text" class="form-input" id="claimCodeInput" placeholder="CLAIM-2026-001-A7B9C2" value="CLAIM-2026-001-A7B9C2">
+              <button style="margin-top: 10px; padding: 10px 20px; background: var(--primary-maroon); color: white; border: none; border-radius: 5px; cursor: pointer;" onclick="verifyClaimCode()">🔍 Verify Code</button>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Claimant Information</div>
+            <div class="panel-row">
+              <div class="panel-label">Name</div>
+              <div class="panel-value" id="pickupName">Juan Dela Cruz</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Student ID</div>
+              <div class="panel-value" id="pickupID">2021-12345</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Course</div>
+              <div class="panel-value" id="pickupCourse">BSCS 3rd Year</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Phone</div>
+              <div class="panel-value" id="pickupPhone">09123456789</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Item Details</div>
+            <div class="panel-row">
+              <div class="panel-label">Item Reference</div>
+              <div class="panel-value">LF-2026-001</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Item</div>
+              <div class="panel-value">Black Leather Wallet</div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Status</div>
+              <div class="panel-value"><span class="status-badge status-approved">APPROVED - READY FOR PICKUP</span></div>
+            </div>
+            <div class="panel-row">
+              <div class="panel-label">Approved Date</div>
+              <div class="panel-value">January 28, 2026</div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="panel-section-title">Pre-Pickup Verification</div>
+            <div style="margin-bottom: 15px;">
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Claim code verified ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Student ID presented & verified ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Item retrieved from storage ✓</span>
+                </label>
+              </div>
+              <div style="margin-bottom: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                  <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+                  <span>Item condition acceptable ✓</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-buttons">
+            <button class="btn-large btn-secondary" onclick="showSection('claim-pickup')">Cancel</button>
+            <button class="btn-large btn-success" onclick="releaseItemConfirm('CL-2026-001')">✓ Release Item to Claimant</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-title" id="modalTitle">Confirm Action</div>
+    <div class="modal-message" id="modalMessage">Are you sure?</div>
+    <div class="modal-buttons">
+      <button class="modal-btn-no" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn-yes" id="modalConfirmBtn" onclick="confirmAction()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/admin-main.js"></script>
+</body>
+</html>

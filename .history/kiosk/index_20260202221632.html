@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found Kiosk</title>
+  <link rel="stylesheet" href="../css/kiosk.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- SPLASH SCREEN -->
+  <div id="splashScreen" class="splash-screen">
+    <div class="splash-icon"><i class="fas fa-hand-paper"></i></div>
+    <div class="splash-title">Lost & Found Kiosk</div>
+    <div class="splash-subtitle">Touch to Start</div>
+  </div>
+
+  <!-- MENU SCREEN -->
+  <div id="menuScreen" class="menu-screen hidden">
+    <div class="menu-header">What would you like to do?</div>
+    <div class="menu-buttons">
+      <div class="menu-card" onclick="goToRegister()">
+        <div class="menu-icon"><i class="fas fa-clipboard"></i></div>
+        <div class="menu-text">I Found an Item</div>
+      </div>
+      <div class="menu-card" onclick="goToSearch()">
+        <div class="menu-icon"><i class="fas fa-search"></i></div>
+        <div class="menu-text">I Lost an Item</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER ITEM SCREEN -->
+  <div id="registerScreen" class="register-screen hidden">
+    <button class="form-back-btn" onclick="goToMenu()">← Back</button>
+    <div class="form-header">Register Found Item</div>
+    <div class="form-container">
+      <form id="registerForm" onsubmit="submitRegisterForm(event)">
+        <div class="form-group">
+          <label class="form-label">Item Type *</label>
+          <select class="form-select" name="itemType" id="itemTypeSelect" onchange="toggleCustomItemType()" required>
+            <option value="">Select item type</option>
+            <option value="wallet">Wallet</option>
+            <option value="phone">Phone</option>
+            <option value="id">ID Card</option>
+            <option value="umbrella">Umbrella</option>
+            <option value="keys">Keys</option>
+            <option value="glasses">Glasses</option>
+            <option value="watch">Watch</option>
+            <option value="bag">Bag/Backpack</option>
+            <option value="notebook">Notebook</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group hidden" id="customItemTypeGroup">
+          <label class="form-label">Please specify the item type *</label>
+          <input type="text" class="form-input" id="customItemType" name="customItemType" placeholder="e.g., Camera, Laptop, etc.">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Brand / Color *</label>
+          <input type="text" class="form-input" name="brandColor" placeholder="e.g., Black leather wallet" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Description *</label>
+          <textarea class="form-textarea" name="description" placeholder="Describe the item in detail..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Location Found *</label>
+          <input type="text" class="form-input" name="locationFound" placeholder="Where did you find it?" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Date & Time Found *</label>
+          <input type="datetime-local" class="form-input" name="dateTimeFound" required>
+        </div>
+
+        <div class="form-group optional">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" name="finderName" placeholder="Your name (optional)">
+        </div>
+
+        <button type="submit" class="form-button">Submit Item</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SEARCH ITEM SCREEN -->
+  <div id="searchScreen" class="search-screen hidden">
+    <button class="form-back-btn" onclick="goToMenu()">← Back</button>
+    <div class="search-header">Find Your Lost Item</div>
+    <div class="search-container">
+      <div class="search-box">
+        <input type="text" class="search-input" id="searchInput" placeholder="Search by description...">
+        <button class="search-btn" onclick="searchItems()"><i class="fas fa-search"></i> Search</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select class="filter-select" id="filterCategory" onchange="filterItems()">
+            <option value="">All Items</option>
+            <option value="wallet">Wallet</option>
+            <option value="phone">Phone</option>
+            <option value="id">ID Card</option>
+            <option value="umbrella">Umbrella</option>
+            <option value="keys">Keys</option>
+            <option value="glasses">Glasses</option>
+            <option value="watch">Watch</option>
+            <option value="bag">Bag/Backpack</option>
+            <option value="notebook">Notebook</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Date Found</label>
+          <select class="filter-select" id="filterDate" onchange="filterItems()">
+            <option value="">All Dates</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+            <option value="older">Older</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label">Location</label>
+          <select class="filter-select" id="filterLocation" onchange="filterItems()">
+            <option value="">All Locations</option>
+            <option value="corridor">Corridor</option>
+            <option value="cafeteria">Cafeteria</option>
+            <option value="classroom">Classroom</option>
+            <option value="library">Library</option>
+            <option value="gymnasium">Gymnasium</option>
+            <option value="parking">Parking Lot</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-buttons">
+        <button class="category-btn" onclick="filterByCategory('all')">All Items</button>
+        <button class="category-btn" onclick="filterByCategory('wallet')"><i class="fas fa-wallet"></i> Wallets</button>
+        <button class="category-btn" onclick="filterByCategory('phone')"><i class="fas fa-mobile-alt"></i> Phones</button>
+        <button class="category-btn" onclick="filterByCategory('id')"><i class="fas fa-id-card"></i> IDs</button>
+        <button class="category-btn" onclick="filterByCategory('umbrella')"><i class="fas fa-umbrella"></i> Umbrellas</button>
+        <button class="category-btn" onclick="filterByCategory('keys')"><i class="fas fa-key"></i> Keys</button>
+      </div>
+
+      <div class="items-grid" id="itemsGrid">
+        <!-- Items will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ITEM DETAIL SCREEN -->
+  <div id="detailScreen" class="detail-screen hidden">
+    <button class="form-back-btn" onclick="goToSearch()">← Back</button>
+    <div class="detail-image" id="detailIcon"><i class="fas fa-clipboard"></i></div>
+    <div class="detail-content">
+      <div class="detail-title" id="detailTitle">Item Name</div>
+      <div class="detail-reference">Reference: <span id="detailReference">LF-2026-001</span></div>
+
+      <div class="detail-item">
+        <div class="detail-item-label">Item Type</div>
+        <div class="detail-item-value" id="detailType">Wallet</div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-item-label">Brand / Color</div>
+        <div class="detail-item-value" id="detailBrand">Black leather</div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-item-label">Description</div>
+        <div class="detail-item-value" id="detailDescription">A black leather wallet found in good condition</div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-item-label">Location Found</div>
+        <div class="detail-item-value" id="detailLocation">Library 2nd Floor</div>
+      </div>
+
+      <div class="detail-item">
+        <div class="detail-item-label">Date Found</div>
+        <div class="detail-item-value" id="detailDate">January 28, 2026</div>
+      </div>
+
+      <div class="detail-buttons">
+        <button class="btn-back" onclick="goToSearch()">Back to Search</button>
+        <button class="btn-claim" onclick="goToClaim()">Request to Claim This Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAIM FORM SCREEN -->
+  <div id="claimScreen" class="claim-screen hidden">
+    <button class="form-back-btn" onclick="goToDetail()">← Back</button>
+    <div class="form-header">Claim Request Form</div>
+    <div class="form-container">
+      <div style="background: #f0f0f0; padding: 15px; border-radius: 5px; margin-bottom: 25px;">
+        <div style="font-weight: 600; color: var(--primary-maroon); margin-bottom: 5px;">Item: <span id="claimItemName">Black Wallet</span></div>
+        <div style="font-size: 13px; color: #666;">Reference: <span id="claimItemRef">LF-2026-001</span></div>
+      </div>
+
+      <form id="claimForm" onsubmit="submitClaimForm(event)">
+        <h3 style="color: var(--primary-maroon); font-size: 16px; margin-bottom: 15px;">Your Information</h3>
+
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" class="form-input" name="claimantName" placeholder="Your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Course & Year *</label>
+          <input type="text" class="form-input" name="courseYear" placeholder="e.g., BSCS 3rd Year" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number *</label>
+          <input type="tel" class="form-input" name="phoneNumber" placeholder="09XX-XXX-XXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <input type="email" class="form-input" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div style="background: #fff3cd; padding: 15px; border-radius: 5px; margin-bottom: 25px; border-left: 4px solid #ffc107;">
+          <div style="font-weight: 600; color: var(--primary-maroon); margin-bottom: 10px;">PROOF OF OWNERSHIP</div>
+          <div style="font-size: 13px; color: var(--text-dark); line-height: 1.5;">
+            Describe unique or specific details about this item that only the owner would know:
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Describe Unique Details *</label>
+          <textarea class="form-textarea" name="proofDetails" placeholder="Examples:&#10;- Contents (IDs, cards, money)&#10;- Special marks or damage&#10;- Hidden features&#10;- Personal items inside" required></textarea>
+        </div>
+
+        <button type="submit" class="form-button">Submit Claim Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRMATION SCREEN -->
+  <div id="confirmationScreen" class="confirmation-screen hidden">
+    <div class="confirmation-icon" id="confirmationIcon">✓</div>
+    <div class="confirmation-title" id="confirmationTitle">Claim Request Submitted!</div>
+
+    <div class="confirmation-content" id="confirmationContent">
+      <div class="confirmation-row">
+        <span class="confirmation-label">CLAIM NUMBER:</span>
+        <span class="confirmation-value" id="confirmationClaimNum">CL-2026-001</span>
+      </div>
+      <div class="confirmation-row">
+        <span class="confirmation-label">ITEM REFERENCE:</span>
+        <span class="confirmation-value" id="confirmationItemRef">LF-2026-001</span>
+      </div>
+    </div>
+
+    <div class="confirmation-message">
+      We will verify your ownership details and notify you via email or SMS within 24-48 hours. If approved, you will receive a claim code to pick up your item at the University Student Council Office.
+    </div>
+
+    <div style="margin-bottom: 20px; text-align: center; font-size: 13px; color: #666;">
+      <strong>⏰ Expected response:</strong> Within 24-48 hours<br>
+      <strong>📍 Pickup Location:</strong> University Student Council Office<br>
+      <strong>⏱️ Claim Period:</strong> 7 days from approval
+    </div>
+
+    <button class="confirmation-btn" onclick="goToMenu()">Return to Home</button>
+  </div>
+
+</div>
+
+<script src="../js/kiosk.js"></script>
+</body>
+</html>

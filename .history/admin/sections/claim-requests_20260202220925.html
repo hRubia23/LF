@@ -1,0 +1,53 @@
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Claim Requests Pending Review</div>
+    <div class="table-search">
+      <input type="text" class="table-search-input" placeholder="Search claim #...">
+      <button class="table-search-btn">🔍</button>
+    </div>
+  </div>
+  <div class="table-body">
+    <table>
+      <thead>
+        <tr>
+          <th>Claim #</th>
+          <th>Item Ref</th>
+          <th>Claimant</th>
+          <th>Course</th>
+          <th>Date Claimed</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CL-2026-001</strong></td>
+          <td>LF-2026-001</td>
+          <td>Juan Dela Cruz</td>
+          <td>BSCS 3rd Year</td>
+          <td>Jan 28, 2026</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('claim-verification')">Review</button></td>
+        </tr>
+        <tr>
+          <td><strong>CL-2026-002</strong></td>
+          <td>LF-2026-002</td>
+          <td>Maria Garcia</td>
+          <td>BS Psychology 2nd Year</td>
+          <td>Jan 27, 2026</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('claim-verification')">Review</button></td>
+        </tr>
+        <tr>
+          <td><strong>CL-2026-003</strong></td>
+          <td>LF-2026-003</td>
+          <td>Jose Santos</td>
+          <td>BSIT 1st Year</td>
+          <td>Jan 26, 2026</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('claim-verification')">Review</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

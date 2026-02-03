@@ -1,0 +1,37 @@
+📋 WMSU SEAL INSTALLATION GUIDE
+================================
+
+The splash screen has been updated with professional WMSU branding!
+
+✅ NEXT STEP - Save the WMSU Seal Image:
+
+1. The WMSU seal image you provided needs to be saved as:
+   📁 c:\xampp_new\htdocs\lost-found\images\wmsu-seal.png
+
+2. You can do this by:
+   - Right-click the seal image → Save As
+   - Name it: wmsu-seal.png
+   - Place it in the /images/ folder (already created)
+
+3. Or if using file explorer:
+   - Copy the WMSU seal image
+   - Navigate to: lost-found\images\
+   - Paste and rename to: wmsu-seal.png
+
+📋 SPLASH SCREEN NOW INCLUDES:
+- WMSU Seal (animated entrance with 3D flip effect)
+- Animated hand-paper icon
+- "Lost & Found Kiosk" main title
+- "Western Mindanao State University" official branding (golden text)
+- "Touch to Start" call-to-action
+- Professional gradient background with depth
+- Smooth animation sequences
+
+🎨 VISUAL EFFECTS:
+- Seal appears with fade-in scale animation
+- Icon bounces continuously with glow effect
+- All text slides in smoothly
+- Professional drop shadows
+- Official university branding with gold accent
+
+Once you save the wmsu-seal.png file, the kiosk will display with full professional branding! ✨

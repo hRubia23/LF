@@ -1,0 +1,90 @@
+<div class="detail-panel">
+  <div class="panel-header">
+    <div class="panel-title">Item Pickup Verification</div>
+    <div class="panel-reference">Claim: CL-2026-001</div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Claim Code Scan</div>
+    <div class="form-group">
+      <label class="form-label">Enter or Scan Claim Code</label>
+      <input type="text" class="form-input" placeholder="CLAIM-2026-001-A7B9C2" value="CLAIM-2026-001-A7B9C2">
+      <button style="margin-top: 10px; padding: 10px 20px; background: var(--primary-maroon); color: white; border: none; border-radius: 5px; cursor: pointer;"><i class="fas fa-search"></i> Verify Code</button>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Claimant Information</div>
+    <div class="panel-row">
+      <div class="panel-label">Name</div>
+      <div class="panel-value">Juan Dela Cruz</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Student ID</div>
+      <div class="panel-value">2021-12345</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Course</div>
+      <div class="panel-value">BSCS 3rd Year</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Phone</div>
+      <div class="panel-value">09123456789</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Item Details</div>
+    <div class="panel-row">
+      <div class="panel-label">Item Reference</div>
+      <div class="panel-value">LF-2026-001</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Item</div>
+      <div class="panel-value">Black Leather Wallet</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Status</div>
+      <div class="panel-value"><span class="status-badge status-approved">APPROVED - READY FOR PICKUP</span></div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Approved Date</div>
+      <div class="panel-value">January 28, 2026</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Pre-Pickup Verification</div>
+    <div style="margin-bottom: 15px;">
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Claim code verified <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Student ID presented & verified <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Item retrieved from storage <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Item condition acceptable <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-buttons">
+    <button class="btn-large btn-secondary" onclick="loadSection('claim-pickup')">Cancel</button>
+    <button class="btn-large btn-success" onclick="showConfirmModal('Release Item', 'Confirm item release to claimant?', () => { alert('Item released! Status: CLAIMED'); loadSection('claim-pickup'); })"><i class="fas fa-check"></i> Release Item to Claimant</button>
+  </div>
+</div>

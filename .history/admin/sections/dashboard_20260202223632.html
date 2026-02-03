@@ -1,0 +1,101 @@
+<div class="dashboard-grid">
+  <div class="stat-card">
+    <div class="stat-label">Pending Items</div>
+    <div class="stat-number">5</div>
+  </div>
+  <div class="stat-card approved">
+    <div class="stat-label">Available Items</div>
+    <div class="stat-number">12</div>
+  </div>
+  <div class="stat-card pending">
+    <div class="stat-label">Pending Claims</div>
+    <div class="stat-number">3</div>
+  </div>
+  <div class="stat-card claimed">
+    <div class="stat-label">Items Claimed</div>
+    <div class="stat-number">28</div>
+  </div>
+</div>
+
+<!-- PENDING ITEMS TABLE -->
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Recent Pending Items</div>
+    <div class="table-search">
+      <input type="text" class="table-search-input" placeholder="Search reference...">
+      <button class="table-search-btn"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+  <div class="table-body">
+    <table>
+      <thead>
+        <tr>
+          <th>Reference</th>
+          <th>Item Type</th>
+          <th>Brand/Color</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>LF-2026-009</strong></td>
+          <td>Wallet</td>
+          <td>Brown leather</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('verify-item')">View</button></td>
+        </tr>
+        <tr>
+          <td><strong>LF-2026-010</strong></td>
+          <td>Phone</td>
+          <td>iPhone 13 Pro</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('verify-item')">View</button></td>
+        </tr>
+        <tr>
+          <td><strong>LF-2026-011</strong></td>
+          <td>Glasses</td>
+          <td>Black frames</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('verify-item')">View</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- RECENT CLAIMS TABLE -->
+<div class="table-container">
+  <div class="table-header">
+    <div class="table-title">Recent Claim Requests</div>
+  </div>
+  <div class="table-body">
+    <table>
+      <thead>
+        <tr>
+          <th>Claim #</th>
+          <th>Item Ref</th>
+          <th>Claimant</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>CL-2026-001</strong></td>
+          <td>LF-2026-001</td>
+          <td>Juan Dela Cruz</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('claim-verification')">Review</button></td>
+        </tr>
+        <tr>
+          <td><strong>CL-2026-002</strong></td>
+          <td>LF-2026-002</td>
+          <td>Maria Garcia</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td><button class="btn-small btn-view" onclick="loadSection('claim-verification')">Review</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

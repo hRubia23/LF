@@ -1,0 +1,90 @@
+<div class="detail-panel">
+  <div class="panel-header">
+    <div class="panel-title">Verify Found Item</div>
+    <div class="panel-reference">Reference: LF-2026-009</div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Item Information (From Finder)</div>
+    <div class="panel-row">
+      <div class="panel-label">Item Type</div>
+      <div class="panel-value">Wallet</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Brand / Color</div>
+      <div class="panel-value">Brown leather wallet</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Description</div>
+      <div class="panel-value">Brown leather wallet with multiple card slots</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Location Found</div>
+      <div class="panel-value">Library 2nd Floor</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Date Found</div>
+      <div class="panel-value">January 30, 2026</div>
+    </div>
+    <div class="panel-row">
+      <div class="panel-label">Finder Name</div>
+      <div class="panel-value">Anonymous</div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Verification Checklist</div>
+    <div style="margin-bottom: 15px;">
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Item Type matches <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Description matches <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Condition matches <i class="fas fa-check"></i></span>
+        </label>
+      </div>
+      <div style="margin-bottom: 10px;">
+        <label style="display: flex; align-items: center; cursor: pointer;">
+          <input type="checkbox" style="margin-right: 10px; width: 18px; height: 18px;">
+          <span>Item is in good condition</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">Additional Notes</div>
+    <div class="form-group">
+      <textarea class="form-textarea" placeholder="Add any notes about the item verification..."></textarea>
+    </div>
+  </div>
+
+  <div class="panel-section">
+    <div class="panel-section-title">QR/Barcode Assignment</div>
+    <div class="panel-row">
+      <div class="panel-label">QR Code</div>
+      <div class="panel-value">
+        <div style="background: #f5f5f5; padding: 20px; text-align: center; border-radius: 5px; margin-bottom: 10px;">
+          <div style="font-size: 24px; margin-bottom: 10px;">■■■■■■■■■■</div>
+          <div style="font-size: 12px; color: #999;">LF-2026-009-SN789456</div>
+        </div>
+        <button style="padding: 8px 15px; background: var(--primary-maroon); color: white; border: none; border-radius: 5px; cursor: pointer;"><i class="fas fa-print"></i> Print QR Code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-buttons">
+    <button class="btn-large btn-secondary" onclick="loadSection('pending-items')">Cancel</button>
+    <button class="btn-large btn-success" onclick="showConfirmModal('Verify Item', 'Mark this item as verified and available?', () => { alert('✓ Item verified!'); loadSection('pending-items'); })">✓ Verify & Mark Available</button>
+  </div>
+</div>

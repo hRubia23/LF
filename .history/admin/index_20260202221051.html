@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lost & Found Admin Panel</title>
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">👨‍💼 Admin Panel</div>
+    <div class="sidebar-menu">
+      <div class="sidebar-item active" onclick="loadSection('dashboard')">📊 Dashboard</div>
+      <div class="sidebar-item" onclick="loadSection('pending-items')">⏳ Pending Items</div>
+      <div class="sidebar-item" onclick="loadSection('verify-item')">✓ Verify Item</div>
+      <div class="sidebar-item" onclick="loadSection('claim-requests')">📋 Claim Requests</div>
+      <div class="sidebar-item" onclick="loadSection('claim-verification')">🔍 Verify Claim</div>
+      <div class="sidebar-item" onclick="loadSection('claim-pickup')">🎫 Claim Pickup</div>
+      <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+      <div class="sidebar-item" onclick="logout()">🚪 Logout</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="top-bar-title" id="pageTitle">Dashboard</div>
+      <div class="top-bar-right">
+        <div class="user-info">
+          <div class="user-name" id="displayName">Maria Santos</div>
+          <div class="user-role" id="displayRole">USC Officer</div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+
+    <!-- CONTENT CONTAINER -->
+    <div class="content" id="contentContainer">
+      <!-- Content will be loaded here via AJAX -->
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirmModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-title" id="modalTitle">Confirm Action</div>
+    <div class="modal-message" id="modalMessage">Are you sure?</div>
+    <div class="modal-buttons">
+      <button class="modal-btn-no" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn-yes" id="modalConfirmBtn" onclick="confirmAction()">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/admin-main.js"></script>
+</body>
+</html>
